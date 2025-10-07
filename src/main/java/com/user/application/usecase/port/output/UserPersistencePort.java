@@ -1,8 +1,12 @@
 package com.user.application.usecase.port.output;
 
-import com.user.domain.model.User;
+import com.user.domain.model.UserResponse;
+
+import java.util.List;
 
 public interface UserPersistencePort {
-
-    public User saveUser(User user);
+    UserResponse getUser(Long userId);
+    List<UserResponse> getUsersByHome(Long homeId);
+    UserResponse saveUser(UserResponse user);
+    void deleteUser(Long id);
 }
