@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 @ToString
-public class UserResponse {
+public class User {
     private Long identifier;
     private String name;
     private String email;

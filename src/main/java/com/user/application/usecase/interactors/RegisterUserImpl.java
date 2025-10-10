@@ -2,8 +2,9 @@ package com.user.application.usecase.interactors;
 
 import com.user.application.usecase.port.input.RegisterUserService;
 import com.user.application.usecase.port.output.UserPersistencePort;
-import com.user.domain.model.UserResponse;
+import com.user.domain.model.User;
 import com.user.infrastructure.controllers.request.UserRequest;
+import com.user.infrastructure.controllers.response.UserResponse;
 import com.user.infrastructure.mappers.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -19,6 +20,8 @@ public class RegisterUserImpl implements RegisterUserService {
 
     @Override
     public UserResponse registerUser(UserRequest userRequest) {
-        return null;
+        User user = userMapper.requestToUser(userRequest);
+        User userSaved = userPersistencePort.saveUser(user);
+        return userMapper.userToResponse(userSaved);
     }
 }

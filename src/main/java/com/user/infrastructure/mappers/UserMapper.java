@@ -1,6 +1,6 @@
 package com.user.infrastructure.mappers;
 
-import com.user.domain.model.UserResponse;
+import com.user.domain.model.User;
 import com.user.infrastructure.controllers.request.UserRequest;
 import com.user.infrastructure.entities.UserEntity;
 import org.mapstruct.Mapper;
@@ -9,12 +9,12 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
-     UserResponse requestToUser(UserRequest userRequest);
-     com.user.infrastructure.controllers.response.UserResponse userToResponse(UserResponse expense);
+     User requestToUser(UserRequest userRequest);
+     com.user.infrastructure.controllers.response.UserResponse userToResponse(User user);
 
-     UserEntity toEntity(UserResponse userResponse);
-     UserResponse entityToUser(UserEntity userEntity);
+     UserEntity toEntity(User user);
+     User entityToUser(UserEntity userEntity);
 
-     List<com.user.infrastructure.controllers.response.UserResponse> usersToResponses(List<UserResponse> users);
-     List<UserResponse> entitiesToUsers(List<UserEntity> userEntities);
+     List<com.user.infrastructure.controllers.response.UserResponse> usersToResponses(List<User> users);
+     List<User> entitiesToUsers(List<UserEntity> userEntities);
 }

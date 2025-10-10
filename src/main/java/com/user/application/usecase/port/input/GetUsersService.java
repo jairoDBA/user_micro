@@ -1,7 +1,7 @@
 package com.user.application.usecase.port.input;
 
+import com.user.infrastructure.controllers.response.UserResponse;
 import java.util.List;
-import com.user.domain.model.UserResponse;
 
 @FunctionalInterface
 public interface GetUsersService {

@@ -2,7 +2,8 @@ package com.user.application.usecase.interactors;
 
 import com.user.application.usecase.port.input.GetUserService;
 import com.user.application.usecase.port.output.UserPersistencePort;
-import com.user.domain.model.UserResponse;
+import com.user.domain.model.User;
+import com.user.infrastructure.controllers.response.UserResponse;
 import com.user.infrastructure.mappers.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -15,6 +16,7 @@ public class GetUserImpl implements GetUserService {
 
     @Override
     public UserResponse getUser(Long userId) {
-        return null;
+        User user = userPersistencePort.getUser(userId);
+        return userMapper.userToResponse(user);
     }
 }

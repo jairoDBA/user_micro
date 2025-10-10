@@ -5,8 +5,9 @@ import com.user.application.usecase.port.input.DeleteUserService;
 import com.user.application.usecase.port.input.GetUsersService;
 import com.user.application.usecase.port.input.GetUserService;
 import com.user.application.usecase.port.input.RegisterUserService;
-import com.user.domain.model.UserResponse;
+import com.user.domain.model.User;
 import com.user.infrastructure.controllers.request.UserRequest;
+import com.user.infrastructure.controllers.response.UserResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -47,9 +48,9 @@ public class UserController {
     @PostMapping(produces = "application/json")
     public ResponseEntity<UserResponse> saveUpdateExpense(@RequestBody UserRequest userRequest) {
 
-        UserResponse userResponse = registerUserService.registerUser(userRequest);
+        UserResponse user = registerUserService.registerUser(userRequest);
 
-        return new ResponseEntity<>(userResponse, HttpStatus.CREATED);
+        return new ResponseEntity<>(user, HttpStatus.CREATED);
     }
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -57,5 +58,4 @@ public class UserController {
     public void deleteUser(@PathVariable Long userId) {
         deleteUserService.deleteUser(userId);
     }
-
 }

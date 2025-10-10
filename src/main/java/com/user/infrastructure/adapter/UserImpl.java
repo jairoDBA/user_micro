@@ -1,7 +1,8 @@
 package com.user.infrastructure.adapter;
 
 import com.user.application.usecase.port.output.UserPersistencePort;
-import com.user.domain.model.UserResponse;
+import com.user.domain.model.User;
+import com.user.infrastructure.entities.UserEntity;
 import com.user.infrastructure.mappers.UserMapper;
 import com.user.infrastructure.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,22 +20,26 @@ public class UserImpl implements UserPersistencePort {
     private UserMapper userMapper;
 
     @Override
-    public UserResponse getUser(Long userId) {
-        return null;
+    public User getUser(Long userId) {
+        UserEntity userEntity = userRepository.getReferenceById(userId);
+        return userMapper.entityToUser(userEntity);
     }
 
     @Override
-    public List<UserResponse> getUsersByHome(Long homeId) {
-        return List.of();
+    public List<User> getUsers() {
+        List<UserEntity> userEntities = userRepository.findAll();
+        return userMapper.entitiesToUsers(userEntities);
     }
 
     @Override
-    public UserResponse saveUser(UserResponse user) {
-        return null;
+    public User saveUser(User user) {
+        UserEntity userEntity = userMapper.toEntity(user);
+        UserEntity userSaved = userRepository.save(userEntity);
+        return userMapper.entityToUser(userSaved);
     }
 
     @Override
     public void deleteUser(Long id) {
-
+        userRepository.deleteById(id);
     }
 }

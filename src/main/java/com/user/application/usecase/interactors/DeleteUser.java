@@ -6,14 +6,12 @@ import com.user.infrastructure.mappers.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 
 public class DeleteUser implements DeleteUserService {
-    @Autowired
-    private UserMapper userMapper;
 
     @Autowired
     private UserPersistencePort userPersistencePort;
 
     @Override
     public void deleteUser(Long userId) {
-
+        userPersistencePort.deleteUser(userId);
     }
 }
